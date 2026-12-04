@@ -3,7 +3,7 @@
 Producer consumer is a concurrency pattern where producer goroutines generate items and consumer goroutines process them safely.
 
 ## How It Works
-I used a buffered integer channel buffer := make(chan int, bufferSize) to act as a queue, eliminating the need for manual
+I used a buffered integer channel buffer := make(chan int, maxitem) to act as a queue, eliminating the need for manual
 mutex locks. In producer, each goroutine generates unique items after a random sleep and sends them via
 buffer <- item, which automatically blocks if the channel hits its capacity
 of 5 until space opens up. In consumer, each goroutine uses for item := range buffer to continuously 
